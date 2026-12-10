@@ -761,6 +761,10 @@ function oauthProvider(env: MailEnv): OAuthProvider<MailEnv> {
 			clientRegistrationEndpoint: "/oauth/register",
 			scopesSupported: ["mcp:read", "offline_access"],
 			requiredScopes: ["mcp:read"],
+			// Grants for this single-owner deployment never expire; re-authorization is a
+			// password entry away and rotation still happens on every refresh. Access
+			// tokens remain one hour.
+			refreshTokenTTL: undefined,
 			resourceMetadata: {
 				resource: `${origin}/mcp`,
 				authorization_servers: [origin],
